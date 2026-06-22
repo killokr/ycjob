@@ -1,0 +1,62 @@
+RewriteEngine On
+RewriteBase /
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+RewriteRule ^admin/dashboard$ admin/dashboard.php [L]
+RewriteRule ^admin/users$ admin/users.php [L]
+RewriteRule ^admin/user/toggle/(\d+)$ admin/toggle_user.php?id=$1 [L]
+RewriteRule ^admin/user/promote/(\d+)$ admin/promote_user.php?id=$1 [L]
+RewriteRule ^admin/companies$ admin/companies.php [L]
+RewriteRule ^admin/company/verify/(\d+)$ admin/verify_company.php?id=$1 [L]
+RewriteRule ^admin/company/reject/(\d+)$ admin/reject_company.php?id=$1 [L]
+RewriteRule ^admin/company/revoke/(\d+)$ admin/revoke_company.php?id=$1 [L]
+RewriteRule ^admin/company/delete/(\d+)$ admin/delete_company.php?id=$1 [L]
+RewriteRule ^admin/recruiters$ admin/recruiters.php [L]
+RewriteRule ^admin/recruiter/verify/(\d+)$ admin/verify_recruiter.php?id=$1 [L]
+RewriteRule ^admin/recruiter/revoke/(\d+)$ admin/revoke_recruiter.php?id=$1 [L]
+RewriteRule ^admin/recruiter/delete/(\d+)$ admin/delete_recruiter.php?id=$1 [L]
+RewriteRule ^admin/logs$ admin/logs.php [L]
+RewriteRule ^admin/jobs$ admin/jobs.php [L]
+RewriteRule ^admin/job/delete/(\d+)$ admin/delete_job.php?id=$1 [L]
+
+RewriteRule ^jobseeker/dashboard$ jobseeker/dashboard.php [L]
+RewriteRule ^jobseeker/profile$ jobseeker/profile.php [L]
+RewriteRule ^jobseeker/jobs$ jobseeker/jobs.php [L]
+RewriteRule ^jobseeker/job/(\d+)$ jobseeker/job.php?id=$1 [L]
+RewriteRule ^jobseeker/apply/(\d+)$ jobseeker/apply.php?id=$1 [L]
+RewriteRule ^jobseeker/applications$ jobseeker/applications.php [L]
+
+RewriteRule ^recruiter/dashboard$ recruiter/dashboard.php [L]
+RewriteRule ^recruiter/profile$ recruiter/profile.php [L]
+RewriteRule ^recruiter/company$ recruiter/company.php [L]
+RewriteRule ^recruiter/jobs$ recruiter/jobs.php [L]
+RewriteRule ^recruiter/job/create$ recruiter/create_job.php [L]
+RewriteRule ^recruiter/job/store$ recruiter/store_job.php [L]
+RewriteRule ^recruiter/job/edit/(\d+)$ recruiter/edit_job.php?id=$1 [L]
+RewriteRule ^recruiter/job/update/(\d+)$ recruiter/update_job.php?id=$1 [L]
+RewriteRule ^recruiter/job/delete/(\d+)$ recruiter/delete_job.php?id=$1 [L]
+RewriteRule ^recruiter/applications$ recruiter/applications.php [L]
+RewriteRule ^recruiter/application/(\d+)$ recruiter/application.php?id=$1 [L]
+RewriteRule ^recruiter/application/status/(\d+)$ recruiter/update_status.php?id=$1 [L]
+
+RewriteRule ^message$ message/index.php [L]
+RewriteRule ^message/chat/(\d+)$ message/chat.php?id=$1 [L]
+RewriteRule ^message/send$ message/send.php [L]
+RewriteRule ^message/start$ message/start.php [L]
+RewriteRule ^message/delete/(\d+)$ message/delete.php?id=$1 [L]
+
+RewriteRule ^auth/switch-role$ auth/switch_role.php [L]
+RewriteRule ^auth/change-password$ auth/change_password.php [L]
+
+RewriteRule ^admin/role-switch-applications$ admin/role_switch_applications.php [L]
+RewriteRule ^admin/role-switch/approve/(\d+)$ admin/approve_role_switch.php?id=$1 [L]
+RewriteRule ^admin/role-switch/reject/(\d+)$ admin/reject_role_switch.php?id=$1 [L]
+
+RewriteRule ^admin/account-cancellation-applications$ admin/account_cancellation_applications.php [L]
+RewriteRule ^admin/account-cancellation/approve/(\d+)$ admin/account_cancellation_approve.php?id=$1 [L]
+RewriteRule ^admin/account-cancellation/reject/(\d+)$ admin/account_cancellation_reject.php?id=$1 [L]
+
+RewriteRule ^auth/cancel-account$ auth/cancel_account.php [L]
+RewriteRule ^auth/do-cancel-account$ auth/do_cancel_account.php [L]

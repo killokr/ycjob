@@ -1,0 +1,475 @@
+/* ========================================
+   全局样式重置
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HTML5 元素块级化 */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+    display: block;
+}
+
+/* ========================================
+   侧边栏样式 - Flexbox 布局方案
+   ======================================== */
+
+/* 侧边栏容器：回归文档流 */
+.sidebar {
+    position: relative;                    /* 移除 fixed，回归文档流 */
+    min-height: calc(100vh - 56px);        /* 最小高度 = 视口高度 - navbar高度 */
+    padding: 1rem 0;                       /* 统一内边距 */
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    background-color: #f8f9fa;
+}
+
+/* 侧边栏内容：自适应高度 */
+.sidebar-sticky {
+    position: relative;
+    height: 100%;                          /* 继承父容器高度 */
+    padding-top: .5rem;
+    overflow-x: hidden;
+    overflow-y: auto;                      /* 内容过多时可滚动 */
+}
+
+/* 侧边栏链接样式 */
+.sidebar .nav-link {
+    font-weight: 500;
+    color: #333;
+    padding: 0.75rem 1rem;                 /* 增加点击区域 */
+    border-radius: 0.25rem;
+    margin: 0.125rem 0.5rem;               /* 增加间距 */
+    transition: all 0.2s ease;             /* 平滑过渡 */
+}
+
+.sidebar .nav-link.active {
+    color: #007bff;
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+.sidebar .nav-link:hover {
+    color: #007bff;
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* ========================================
+   响应式布局
+   ======================================== */
+
+/* 移动端导航栏优化（< 992px） */
+@media (max-width: 991.98px) {
+    /* 导航栏左右间距 */
+    .navbar {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    
+    /* 导航栏品牌文字与左侧间距 */
+    .navbar-brand {
+        margin-right: 12px;
+    }
+    
+    /* 导航栏右侧内容与右侧间距 */
+    .navbar-nav.ms-auto {
+        margin-right: 8px;
+    }
+}
+
+/* 移动端（< 768px）：隐藏侧边栏 */
+@media (max-width: 767.98px) {
+    .sidebar {
+        display: none !important;          /* 强制隐藏侧边栏 */
+    }
+
+    /* 主内容占满宽度 */
+    main.col-md-10 {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    /* 移除 container-fluid 的 padding */
+    .container-fluid {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+}
+
+/* 小屏幕（< 576px）：进一步优化 */
+@media (max-width: 575.98px) {
+    .container-fluid {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    /* 减小主内容 padding */
+    main.col-md-10 {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+    
+    /* 导航栏进一步减小间距 */
+    .navbar {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+}
+
+/* ========================================
+   通用组件样式
+   ======================================== */
+
+.card {
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.btn {
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+}
+
+.form-control {
+    border-radius: 0.25rem;
+}
+
+.badge {
+    font-size: 0.75em;
+}
+
+.img-thumbnail {
+    max-width: 100px;
+    height: auto;
+}
+
+/* ========================================
+   布局辅助类
+   ======================================== */
+
+/* 防止 flex 子元素换行 */
+.flex-nowrap {
+    flex-wrap: nowrap !important;
+}
+
+/* 确保 row 使用 flex 布局 */
+.row.flex-layout {
+    display: flex;
+    flex-wrap: nowrap;
+    min-height: calc(100vh - 56px);
+}
+
+/* ========================================
+   设置按钮样式（替代 Bootstrap btn 类）
+   ======================================== */
+.navbar .btn-sm.btn-outline-light.nav-link {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 0.25rem;
+    color: #fff;
+    padding: 0.25rem 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.navbar .btn-sm.btn-outline-light.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #fff;
+}
+
+/* ========================================
+   角色标识徽章样式
+   ======================================== */
+.badge-admin {
+    background-color: #1a1a1a !important;
+    color: #ffd700 !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+}
+
+.badge-boss {
+    background-color: #4dabf7 !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+}
+
+.badge-talent {
+    background-color: #4dabf7 !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+}
+
+/* ========================================
+   夜间模式全局变量定义
+   ======================================== */
+html.dark {
+    /* 全局基础变量（所有Bootstrap组件自动适配） */
+    --bs-body-bg: #121212;
+    --bs-body-color: #e9ecef;
+    --bs-secondary-color: #adb5bd;
+    --bs-border-color: #343a40;
+    --bs-bg-opacity: 1;
+
+    /* 卡片/容器背景 */
+    --bs-card-bg: #1e1e1e;
+    --bs-light-bg-subtle: #252525;
+
+    /* 按钮基础色 */
+    --bs-primary: #4dabf7;
+    --bs-primary-rgb: 77, 171, 247;
+    --bs-secondary: #6c757d;
+    --bs-success: #51cf66;
+    --bs-danger: #ff6b6b;
+    --bs-warning: #fcc419;
+
+    /* 表单元素 */
+    --bs-form-control-bg: #252525;
+    --bs-form-control-color: #e9ecef;
+    --bs-form-control-border-color: #343a40;
+    --bs-form-control-focus-bg: #2b2b2b;
+    --bs-form-control-focus-border-color: #4dabf7;
+
+    /* 表格 */
+    --bs-table-bg: #1e1e1e;
+    --bs-table-striped-bg: #252525;
+    --bs-table-hover-bg: #2b2b2b;
+    --bs-table-color: #e9ecef;
+    --bs-table-border-color: #343a40;
+}
+
+/* ========================================
+   顶部导航栏 夜间模式
+   ======================================== */
+html.dark .navbar {
+    background-color: #165dff !important;
+    color: #ffffff !important;
+}
+
+html.dark .navbar a,
+html.dark .navbar span:not(.badge-admin),
+html.dark .navbar button {
+    color: #ffffff !important;
+}
+
+html.dark .navbar .dropdown-menu {
+    background-color: #252525;
+    border-color: #343a40;
+}
+
+html.dark .navbar .dropdown-item {
+    color: #e9ecef;
+}
+
+html.dark .navbar .dropdown-item:hover {
+    background-color: #2b2b2b;
+}
+
+/* ========================================
+   侧边栏导航 夜间模式
+   ======================================== */
+html.dark .sidebar {
+    background-color: #1e293b !important;
+    border-right: 1px solid #334155 !important;
+}
+
+html.dark .sidebar .nav-link {
+    color: #cbd5e1 !important;
+}
+
+/* 侧边栏hover状态 */
+html.dark .sidebar .nav-link:hover {
+    background-color: #334155 !important;
+    color: #ffffff !important;
+}
+
+/* 侧边栏active选中状态 */
+html.dark .sidebar .nav-link.active {
+    background-color: #165dff !important;
+    color: #ffffff !important;
+}
+
+/* 侧边栏分割线 */
+html.dark .sidebar .nav-divider {
+    border-top-color: #334155 !important;
+}
+
+/* ========================================
+   通用组件补充优化 - 夜间模式
+   ======================================== */
+/* 徽章（Badge）适配 */
+html.dark .bg-light {
+    background-color: #334155 !important;
+    color: #e9ecef !important;
+}
+
+html.dark .text-dark {
+    color: #e9ecef !important;
+}
+
+/* 消息气泡适配（聊天页面） */
+html.dark .message-sender {
+    background-color: #165dff !important;
+    color: #ffffff !important;
+}
+
+html.dark .message-receiver {
+    background-color: #334155 !important;
+    color: #e9ecef !important;
+}
+
+/* 模态弹窗适配 */
+html.dark .modal-content {
+    background-color: #1e1e1e;
+    border-color: #343a40;
+}
+
+html.dark .modal-header,
+html.dark .modal-footer {
+    border-color: #343a40;
+}
+
+html.dark .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* 卡片适配 */
+html.dark .card {
+    background-color: #1e1e1e;
+    border-color: #343a40;
+}
+
+html.dark .card-header {
+    background-color: #252525;
+    border-color: #343a40;
+}
+
+/* 表单适配 */
+html.dark .form-label {
+    color: #e9ecef;
+}
+
+/* 表格内容适配 */
+html.dark .table {
+    color: #e9ecef;
+}
+
+html.dark .table th,
+html.dark .table td {
+    color: #e9ecef;
+    border-color: #343a40;
+}
+
+/* 夜间模式角色徽章 */
+html.dark .badge-boss {
+    background-color: #4dabf7 !important;
+    color: #ffffff !important;
+}
+
+html.dark .badge-talent {
+    background-color: #4dabf7 !important;
+    color: #ffffff !important;
+}
+
+/* ========================================
+   滚动条美化（夜间模式）
+   ======================================== */
+html.dark ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #495057;
+    border-radius: 3px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #6c757d;
+}
+
+/* ========================================
+   聊天页面夜间模式
+   ======================================== */
+
+/* 聊天头部 */
+html.dark .chat-header {
+    background-color: #165dff !important;
+    color: #ffffff !important;
+}
+
+html.dark .chat-header h5 {
+    color: #ffffff !important;
+}
+
+/* 聊天角色文字 */
+html.dark .chat-role {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* 聊天底部 */
+html.dark .chat-footer {
+    background-color: #2b2b2b !important;
+}
+
+/* 聊天消息区域 */
+html.dark .chat-body {
+    background-color: #1e1e1e !important;
+}
+
+/* 聊天消息气泡 - 对方消息 */
+html.dark .chat-bubble {
+    background-color: #2b2b2b !important;
+    color: #cccccc !important;
+    border-color: #343a40 !important;
+}
+
+/* 聊天消息箭头 - 对方 */
+html.dark .chat-arrow-border {
+    border-right-color: #343a40 !important;
+}
+
+html.dark .chat-arrow-bg {
+    border-right-color: #2b2b2b !important;
+}
+
+/* 聊天消息 - 己方 */
+html.dark .card-body .bg-primary.text-white.px-4.py-2 {
+    background-color: #165dff !important;
+}
+
+/* 聊天输入框 */
+html.dark .chat-footer .form-control {
+    background-color: #2b2b2b !important;
+    color: #e9ecef !important;
+    border-color: #343a40 !important;
+}
+
+html.dark .chat-footer .form-control:focus {
+    background-color: #333333 !important;
+    border-color: #4dabf7 !important;
+}
+
+html.dark .chat-footer .form-control::placeholder {
+    color: #6c757d !important;
+}
+
+/* 聊天消息时间戳 */
+html.dark .card-body .text-muted {
+    color: #777777 !important;
+}
+
+/* 聊天发送者名称 */
+html.dark .card-body .small.mb-1.text-muted {
+    color: #777777 !important;
+}
